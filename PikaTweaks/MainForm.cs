@@ -1,7 +1,7 @@
 using Microsoft.Win32;
 using System.Diagnostics;
-using System.Drawing.Drawing2D;
 using System.Text.Json;
+using System.Runtime.InteropServices;
 
 namespace PikaTweaks;
 
@@ -358,10 +358,9 @@ public sealed class MainForm : Form
             new("Disable thumbnail cache", "Explorer", "Disable thumbnail caching (may increase folder load time).", explorer, "DisableThumbnailCache", 1, RegistryValueKind.DWord),
             new("Reduce menu show delay", "Visuals", "Set menu show delay to 100 milliseconds.", desktop, "MenuShowDelay", "100", RegistryValueKind.String),
             new("Disable minimize animations", "Visuals", "Disable minimize and maximize animation preference.", desktop, "MinAnimate", "0", RegistryValueKind.String),
-            new("Disable window fade", "Visuals", "Disable window fade animation preference.", desktop, "UserPreferencesMask", new byte[] { 0x90, 0x12, 0x03, 0x80, 0x10, 0x00, 0x00, 0x00 }, RegistryValueKind.Binary),
             new("Disable Sticky Keys shortcut", "Accessibility", "Turn off the Sticky Keys shortcut prompt setting.", accessibility, "Flags", "506", RegistryValueKind.String),
             new("Disable consumer suggestions", "Privacy", "Turn off suggested content and app suggestions.", content, "SubscribedContent-338388Enabled", 0, RegistryValueKind.DWord),
-            new("Disable tailored experiences", "Privacy", "Turn off tailored experiences using diagnostic data.", content, "SubscribedContent-353理Enabled", 0, RegistryValueKind.DWord),
+            new("Disable tailored experiences", "Privacy", "Turn off tailored experiences using diagnostic data.", content, "SubscribedContent-353694Enabled", 0, RegistryValueKind.DWord),
             new("Disable search highlights", "Search", "Turn off search highlights for the current user.", search, "BingSearchEnabled", 0, RegistryValueKind.DWord),
             new("Disable search box suggestions", "Search", "Disable search box suggestions where supported.", search, "SearchboxTaskbarMode", 0, RegistryValueKind.DWord),
             new("Disable lock screen tips", "Privacy", "Turn off Windows Spotlight tips on the lock screen.", content, "RotatingLockScreenOverlayEnabled", 0, RegistryValueKind.DWord),
