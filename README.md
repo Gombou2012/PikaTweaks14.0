@@ -2,16 +2,16 @@
 
 PikaTweaks is a Windows 11 tuning utility with a dark neon interface, searchable tweak library, gaming profiles, user TEMP cleanup, DNS cache flush, system overview and a registry restore center.
 
-## Build and download
+## Download the Windows app
 
-GitHub Actions builds a self-contained Windows x64 EXE, a per-user Windows setup installer, and SHA-256 checksums on every push to `main`.
+**[Open the latest GitHub Actions build](https://github.com/Gombou2012/PikaTweaks14.0/actions/workflows/build.yml)**
 
-1. Open the **Actions** tab.
-2. Select **Build PikaTweaks 14.0**.
-3. Wait for the build to complete successfully.
-4. Download the `PikaTweaks-14.0-Windows-x64` artifact.
+1. Open the latest successful **Build PikaTweaks 14.0** run.
+2. Scroll to **Artifacts** at the bottom of the run page.
+3. Download **PikaTweaks-14.0-Windows-x64**.
+4. Extract the ZIP and run `PikaTweaks.exe`, or use the included setup installer if present.
 
-To publish a permanent GitHub Release, create a tag beginning with `v14.` (for example `v14.0.1`). The workflow attaches the EXE, installer and checksums to that release.
+Every push to `main` builds a self-contained Windows x64 EXE, a per-user Windows setup installer, and SHA-256 checksums. To publish a permanent GitHub Release, create a tag beginning with `v14.` (for example `v14.0.1`); the workflow attaches the EXE, installer and checksums to that release.
 
 ## Current feature set
 
