@@ -1,0 +1,28 @@
+name: Build PikaTweaks 14.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v14.*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish Windows x64 single-file app
+        run: dotnet publish PikaTweaks/PikaTweaks.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PikaTweaks-14.0-Windows-x64
+          path: publish/PikaTweaks.exe
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/PikaTweaks.exe
